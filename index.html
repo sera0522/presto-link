@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PrestoLink | 商品紹介・企業紹介に特化した動画編集サービス</title>
+  <style>
+    :root {
+      --blue-main: #3A7AFE;
+      --blue-deep: #1c3f92;
+      --blue-navy: #0f1c3f;
+      --bg-gray: #f0f2f5;
+      --text-main: #111111;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--text-main);
+      background: #f5f5f7;
+      line-height: 1.7;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      text-decoration: none;
+    }
+
+    .section {
+      padding: 80px 20px;
+    }
+
+    .inner {
+      max-width: 1040px;
+      margin: 0 auto;
+    }
+
+    h1, h2, h3 {
+      margin: 0 0 16px;
+      line-height: 1.3;
+    }
+
+    h1 {
+      font-size: clamp(26px, 4vw, 34px);
+    }
+
+    h2 {
+      font-size: clamp(22px, 3vw, 28px);
+    }
+
+    h3 {
+      font-size: 18px;
+    }
+
+    p {
+      margin: 0 0 12px;
+    }
+
+    /* ===== Hero ===== */
+    .hero {
+      background: linear-gradient(135deg, #000000 0%, #0f1c3f 40%, #1c3f92 70%, #3A7AFE 100%);
+      color: #ffffff;
+    }
+
+    .hero-header {
+      padding-bottom: 12px;
+      margin-bottom: 28px;
+      border-bottom: 1px solid rgba(255,255,255,0.12);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 13px;
+      opacity: 0.9;
+    }
+
+    .hero-logo {
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      font-size: 14px;
+      text-transform: uppercase;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      gap: 40px;
+      align-items: center;
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      margin-bottom: 10px;
+    }
+
+    .hero-tag-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #86E3F6;
+    }
+
+    .hero-lead {
+      font-size: 14px;
+      opacity: 0.9;
+    }
+
+    .btn-row {
+      margin-top: 24px;
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary, .btn-outline {
+      padding: 10px 22px;
+      border-radius: 999px;
+      font-size: 14px;
+      border: 1px solid #ffffff;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: opacity 0.2s ease, transform 0.1s ease;
+    }
+
+    .btn-primary {
+      background: #ffffff;
+      color: #1a2a6c;
+      font-weight: 600;
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: #ffffff;
+    }
+
+    .btn-primary:hover,
+    .btn-outline:hover {
+      opacity: 0.9;
+      transform: translateY(-1px);
+    }
+
+    .hero-note {
+      font-size: 11px;
+      opacity: 0.8;
+      margin-top: 8px;
+    }
+
+    .video-mock {
+      background: rgba(0,0,0,0.7);
+      border-radius: 18px;
+      padding: 18px;
+      box-shadow: 0 18px 40px rgba(0,0,0,0.55);
+    }
+
+    .video-frame {
+      border-radius: 14px;
+      border: 2px solid rgba(255,255,255,0.9);
+      height: 230px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, rgba(58,122,254,0.4), rgba(0,0,0,0.9));
+    }
+
+    .video-play {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      border: 2px solid #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(0,0,0,0.3);
+    }
+
+    .video-play::before {
+      content: "";
+      border-style: solid;
+      border-width: 11px 0 11px 18px;
+      border-color: transparent transparent transparent #ffffff;
+      margin-left: 4px;
+    }
+
+    .video-caption {
+      margin-top: 10px;
+      font-size: 11px;
+      opacity: 0.7;
+    }
+
+    /* ===== Section backgrounds ===== */
+    .section-light {
+      background: #ffffff;
+    }
+
+    .section-gray {
+      background: var(--bg-gray);
+    }
+
+    /* ===== Problems ===== */
+    .problem-list {
+      padding-left: 1.1em;
+      margin: 8px 0 12px;
+      font-size: 14px;
+    }
+
+    .problem-list li {
+      margin-bottom: 6px;
+    }
+
+    .highlight {
+      font-weight: 600;
+    }
+
+    /* ===== Cards ===== */
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+      margin-top: 24px;
+    }
+
+    .card {
+      background: #ffffff;
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.04);
+    }
+
+    .card h3 {
+      margin-top: 0;
+      margin-bottom: 8px;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: #e6f0ff;
+      color: #274b9f;
+      margin-bottom: 8px;
+    }
+
+    .card-small {
+      font-size: 13px;
+      opacity: 0.9;
+    }
+
+    /* ===== Features ===== */
+    .feature-cards .card {
+      background: #ffffff;
+    }
+
+    /* ===== Flow ===== */
+    .flow {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 16px;
+      margin-top: 24px;
+    }
+
+    .step {
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 14px;
+      border-left: 4px solid var(--blue-main);
+      font-size: 13px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.03);
+    }
+
+    .step span {
+      display: block;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--blue-main);
+      margin-bottom: 4px;
+      text-transform: uppercase;
+    }
+
+    /* ===== Contact Form ===== */
+    .contact-form {
+      max-width: 640px;
+      margin: 24px auto 0;
+      background: #ffffff;
+      padding: 24px 20px;
+      border-radius: 18px;
+      box-shadow: 0 10px 26px rgba(0,0,0,0.05);
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      margin-bottom: 4px;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid #d0d5dd;
+      font-size: 14px;
+      font-family: inherit;
+      margin-bottom: 14px;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    input[type="text"]:focus,
+    input[type="email"]:focus,
+    textarea:focus {
+      border-color: var(--blue-main);
+      box-shadow: 0 0 0 1px rgba(58,122,254,0.2);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 120px;
+    }
+
+    .btn-submit {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 22px;
+      border-radius: 999px;
+      border: none;
+      background: var(--blue-main);
+      color: #ffffff;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 600;
+      transition: opacity 0.2s ease, transform 0.1s ease;
+    }
+
+    .btn-submit:hover {
+      opacity: 0.9;
+      transform: translateY(-1px);
+    }
+
+    /* ===== CTA & Footer ===== */
+    .cta {
+      text-align: center;
+      color: #ffffff;
+      background: linear-gradient(135deg, #000000, #0f1c3f, #1c3f92, #3A7AFE);
+    }
+
+    .cta h2 {
+      color: #ffffff;
+      margin-bottom: 12px;
+    }
+
+    .cta p {
+      font-size: 14px;
+      opacity: 0.9;
+    }
+
+    .footer {
+      padding: 30px 20px;
+      background: #101010;
+      color: #aaaaaa;
+      font-size: 12px;
+    }
+
+    .footer a {
+      color: #cccccc;
+      text-decoration: underline;
+    }
+
+    /* ===== Responsive ===== */
+    @media (max-width: 799px) {
+      .section {
+        padding: 56px 16px;
+      }
+      .hero-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .video-mock {
+        order: -1;
+        margin-bottom: 16px;
+      }
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- Hero -->
+  <section class="section hero">
+    <div class="inner">
+      <div class="hero-header">
+        <div class="hero-logo">PrestoLink</div>
+        <div>商品紹介・企業紹介に特化した動画編集サービス</div>
+      </div>
+      <div class="hero-grid">
+        <div>
+          <div class="hero-tag">
+            <span class="hero-tag-dot"></span>
+            <span>撮影は自社、編集はPrestoLink。</span>
+          </div>
+          <h1>商品と企業の魅力を、動画で“ちゃんと伝わるカタチ”に。</h1>
+          <p class="hero-lead">
+            撮影は自社で。編集は、PrestoLinkにお任せください。<br>
+            商品紹介・企業紹介に特化した動画を、YouTube・TikTok・Instagram向けに最適な形で仕上げます。
+          </p>
+          <div class="btn-row">
+            <a href="#contact" class="btn-primary">無料相談をしてみる</a>
+            <a href="#services" class="btn-outline">制作メニューを見る</a>
+          </div>
+          <p class="hero-note">
+            ※撮影はクライアント様側で行っていただき、編集を中心にご支援するサービスです。
+          </p>
+        </div>
+        <div class="video-mock">
+          <div class="video-frame">
+            <div class="video-play"></div>
+          </div>
+          <p class="video-caption">
+            サンプルイメージ：商品紹介・企業紹介の動画サムネイルが入る領域です。
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Problems -->
+  <section class="section section-light">
+    <div class="inner">
+      <h2>こんなことで困っていませんか？</h2>
+      <ul class="problem-list">
+        <li>動画は撮っているけれど、<span class="highlight">編集が追いつかない</span></li>
+        <li>TikTokやショート動画を始めたいが、<span class="highlight">どう見せればいいか分からない</span></li>
+        <li>商品やサービスの魅力を、<span class="highlight">写真とテキストだけでは伝えきれない</span></li>
+        <li>社内で撮影はできるが、<span class="highlight">編集を任せられる人がいない</span></li>
+        <li>YouTube用に撮った素材が、<span class="highlight">眠ったままになっている</span></li>
+      </ul>
+      <p>
+        一つでも当てはまるなら、<span class="highlight">「撮影は自社・編集はPrestoLink」</span> のスタイルがフィットします。
+      </p>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section class="section section-gray">
+    <div class="inner">
+      <h2>PrestoLink（プレストリンク）について</h2>
+      <p>
+        PrestoLinkは、<span class="highlight">商品紹介・企業紹介に特化した「編集ベース」の動画制作サービス</span>です。  
+        撮影は御社で行い、PrestoLinkが「カット編集・テロップ・BGM・微調整」など編集まわりを担当します。
+      </p>
+      <p>
+        企画代行はメインではありませんが、  
+        撮影の順番や「こう撮っておくと編集しやすい」といった軽いアドバイスは、必要に応じて行うことができます。
+      </p>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section class="section section-light" id="services">
+    <div class="inner">
+      <h2>提供サービス</h2>
+      <div class="cards">
+        <div class="card">
+          <span class="badge">Service 01</span>
+          <h3>商品紹介動画の編集</h3>
+          <p>
+            EC商品・ガチャガチャ・雑貨・コスメなど、  
+            商品の魅力を分かりやすく伝える編集を行います。
+          </p>
+          <p class="card-small">
+            ＜主な用途＞<br>
+            ・新商品の告知／発売前ティザー<br>
+            ・ECページの説明動画<br>
+            ・SNS広告・リール用動画 など
+          </p>
+        </div>
+        <div class="card">
+          <span class="badge">Service 02</span>
+          <h3>企業紹介・採用動画の編集</h3>
+          <p>
+            会社紹介、採用ページ向けPR動画、代表メッセージや社員インタビューなど、  
+            企業のストーリーを伝える動画編集を行います。
+          </p>
+          <p class="card-small">
+            ＜主な用途＞<br>
+            ・採用サイト・募集ページ<br>
+            ・会社説明会・オンライン説明会<br>
+            ・ホームページTOP動画 など
+          </p>
+        </div>
+        <div class="card">
+          <span class="badge">Service 03</span>
+          <h3>YouTube・TikTok等の編集代行</h3>
+          <p>
+            撮影済み素材のカット編集、テロップ入れ、簡易サムネイル作成など、  
+            チャンネル運用を前提とした編集にも対応します。
+          </p>
+          <p class="card-small">
+            ＜主な用途＞<br>
+            ・公式チャンネル運用<br>
+            ・毎月のコンテンツ更新<br>
+            ・広告用動画の量産 など
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section class="section section-gray">
+    <div class="inner">
+      <h2>料金プラン</h2>
+      <p>
+        PrestoLinkは「編集」を中心としたシンプルな料金体系で、必要な部分だけ依頼しやすい形を採用しています。
+      </p>
+      <div class="cards">
+        <div class="card">
+          <span class="badge">Plan 01</span>
+          <h3>ショート動画編集（〜60秒）</h3>
+          <p><strong>1本 5,000円〜（内容によりお見積もり）</strong></p>
+          <p class="card-small">
+            対応内容：カット編集／ベーシックなテロップ／BGM・SE／色調整（必要に応じて）
+          </p>
+        </div>
+        <div class="card">
+          <span class="badge">Plan 02</span>
+          <h3>ロング動画編集（1〜5分）</h3>
+          <p><strong>1本 20,000円〜</strong></p>
+          <p class="card-small">
+            対応内容：カット編集／テロップ（ベーシック）／BGM・SE／サムネイル（任意）
+          </p>
+        </div>
+        <div class="card">
+          <span class="badge">Plan 03</span>
+          <h3>ロング動画編集（5分以上）</h3>
+          <p><strong>都度お見積もり</strong></p>
+          <p class="card-small">
+            5分を超える動画は、内容や編集量に応じて個別にお見積もりいたします。
+          </p>
+        </div>
+        <div class="card">
+          <span class="badge">Plan 04</span>
+          <h3>長尺動画編集（1時間以上）</h3>
+          <p><strong>1本 50,000円〜</strong></p>
+          <p class="card-small">
+            セミナー・講義・イベント記録など、1時間以上の長尺素材に対応するプランです。<br>
+            チャプター追加やカット量により、料金は変動します。
+          </p>
+        </div>
+      </div>
+      <p style="font-size:13px; margin-top:10px; opacity:0.85;">
+        ※上記は目安です。実際のご料金は、内容・本数・尺・ご希望の仕上がりをお伺いした上でお見積もりいたします。
+      </p>
+    </div>
+  </section>
+
+  <!-- Flow -->
+  <section class="section section-light">
+    <div class="inner">
+      <h2>制作の流れ</h2>
+      <div class="flow">
+        <div class="step">
+          <span>Step 1</span>
+          お問い合わせ・簡単なヒアリング
+        </div>
+        <div class="step">
+          <span>Step 2</span>
+          ラフなお見積もり・方針のすり合わせ
+        </div>
+        <div class="step">
+          <span>Step 3</span>
+          撮影（クライアント様側）・素材共有
+        </div>
+        <div class="step">
+          <span>Step 4</span>
+          編集・ご確認・修正対応
+        </div>
+        <div class="step">
+          <span>Step 5</span>
+          納品（データお渡し）
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA + Contact -->
+  <section class="section cta" id="contact">
+    <div class="inner">
+      <h2>まずは、どんな動画を作りたいか相談しませんか？</h2>
+      <p>
+        「とりあえず1本だけ試してみたい」「ショートとロングを混ぜてお願いしたい」など、  
+        ざっくりとした段階からでもお気軽にご相談ください。
+      </p>
+
+      <div class="contact-form">
+        <form action="https://formsubmit.co/sera1008.info@gmail.com" method="POST">
+          <input type="hidden" name="_captcha" value="false" />
+          <input type="hidden" name="_subject" value="PrestoLink サービスサイトからのお問い合わせ" />
+
+          <label>お名前</label>
+          <input type="text" name="お名前" required />
+
+          <label>メールアドレス</label>
+          <input type="email" name="メールアドレス" required />
+
+          <label>お問い合わせ内容</label>
+          <textarea name="お問い合わせ内容" rows="6" required></textarea>
+
+          <button type="submit" class="btn-submit">送信する</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="inner">
+      <div>運営会社：株式会社Sera</div>
+      <div>事業名：PrestoLink（プレストリンク） / 動画編集・広報支援</div>
+      <div style="margin-top:6px;">&copy; Sera Inc. All rights reserved.</div>
+    </div>
+  </footer>
+
+</body>
+</html>
